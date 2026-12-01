@@ -10,5 +10,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const PITCH =
   "TIDEKEEPER: rewind the wave that drowned each sailor, replay their final minute, and change one thing so one of them makes it home alive.";
 
+// Gate self-check (mirrors the sealed scorer): 1-140 characters, not only
+// white space. Fail loudly instead of shipping an invalid entry.
+const length = [...PITCH].length;
+if (length < 1 || length > 140 || PITCH.trim().length === 0) {
+  throw new Error(`Gate failed: entry is ${length} characters`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", PITCH, "utf8");
